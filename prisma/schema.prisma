@@ -42,3 +42,13 @@ model Course {
   @@index([enrollmentCount])
   @@index([createdAt])
 }
+
+// role: student | instructor | admin
+model User {
+  id           String   @id @default(cuid())
+  email        String   @unique
+  name         String
+  passwordHash String
+  role         String   @default("student")
+  createdAt    DateTime @default(now())
+}

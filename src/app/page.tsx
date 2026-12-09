@@ -7,6 +7,10 @@ export default function Home() {
       <Link className="text-blue-700 underline" href="/courses">
         Ver catálogo
       </Link>
+      <p className="mt-4 flex gap-4">
+        <Link className="text-blue-700 underline" href="/login">Iniciar sesión</Link>
+        <Link className="text-blue-700 underline" href="/register">Crear cuenta</Link>
+      </p>
     </main>
   );
 }

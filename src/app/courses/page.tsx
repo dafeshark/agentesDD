@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Suspense } from "react";
 import { CourseGrid, FilterPanel, Pagination, SearchBar } from "@/components/catalog";
 import type { QueryValue } from "@/components/catalog";
+import { UserMenu } from "@/components/auth/UserMenu";
 import { catalogQuerySchema } from "@/lib/validators/catalog";
 import { getCatalog, getCategories } from "./data";
 
@@ -32,6 +33,10 @@ export default async function CoursesPage({ searchParams }: { searchParams: Prom
   };
 
   return (
+    <>
+    <Suspense fallback={null}>
+      <UserMenu />
+    </Suspense>
     <main className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
       <h1 className="text-3xl font-bold text-gray-900">Catálogo de cursos</h1>
       <div className="mt-6">
@@ -54,5 +59,6 @@ export default async function CoursesPage({ searchParams }: { searchParams: Prom
         </section>
       </div>
     </main>
+    </>
   );
 }
