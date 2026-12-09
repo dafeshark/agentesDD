@@ -1,12 +1,12 @@
+import { AuthShell } from "@/components/auth/AuthShell";
 import { RegisterForm } from "@/components/auth/RegisterForm";
 
 export const metadata = { title: "Crear cuenta" };
 
 export default function RegisterPage() {
   return (
-    <main className="mx-auto max-w-md p-8">
-      <h1 className="mb-6 text-2xl font-bold">Crear cuenta</h1>
+    <AuthShell title="Crear cuenta" subtitle="Únete gratis y empieza a aprender hoy.">
       <RegisterForm />
-    </main>
+    </AuthShell>
   );
 }

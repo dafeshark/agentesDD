@@ -20,12 +20,12 @@ export function LoginForm({ next }: { next?: string }) {
       <Field id="password" name="password" label="Contraseña" type="password" autoComplete="current-password"
         errors={state.fieldErrors?.password} />
       <button type="submit" disabled={pending}
-        className="w-full rounded-md bg-blue-700 px-4 py-2 font-medium text-white hover:bg-blue-800 focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-blue-700 disabled:opacity-60">
+        className="w-full rounded-md bg-gradient-to-r from-brand-600 to-accent-500 px-4 py-2.5 font-semibold text-white shadow-md hover:opacity-95 focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-brand-600 disabled:opacity-60">
         {pending ? "Ingresando…" : "Iniciar sesión"}
       </button>
       <p className="text-center text-sm text-gray-700">
         ¿No tienes cuenta?{" "}
-        <Link href="/register" className="text-blue-700 underline">Regístrate</Link>
+        <Link href="/register" className="font-medium text-brand-700 underline">Regístrate</Link>
       </p>
     </form>
   );

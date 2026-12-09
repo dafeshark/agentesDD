@@ -23,7 +23,7 @@ export function Field({ id, name, label, type = "text", autoComplete, defaultVal
         defaultValue={defaultValue}
         aria-invalid={errors?.length ? true : undefined}
         aria-describedby={errors?.length ? errId : undefined}
-        className="mt-1 block w-full rounded-md border border-gray-400 px-3 py-2 text-gray-900 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-700"
+        className="mt-1 block w-full rounded-md border border-gray-400 px-3 py-2 text-gray-900 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-600"
       />
       {errors?.length ? (
         <p id={errId} className="mt-1 text-sm text-red-700">

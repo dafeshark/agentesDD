@@ -1,3 +1,4 @@
+import { AuthShell } from "@/components/auth/AuthShell";
 import { safeNext } from "@/lib/safe-redirect";
 import { LoginForm } from "@/components/auth/LoginForm";
 
@@ -7,9 +8,8 @@ export default async function LoginPage({ searchParams }: { searchParams: Promis
   const sp = await searchParams;
   const raw = Array.isArray(sp.next) ? sp.next[0] : sp.next;
   return (
-    <main className="mx-auto max-w-md p-8">
-      <h1 className="mb-6 text-2xl font-bold">Iniciar sesión</h1>
+    <AuthShell title="Iniciar sesión" subtitle="Bienvenido de nuevo. Ingresa para continuar aprendiendo.">
       <LoginForm next={raw ? safeNext(raw) : undefined} />
-    </main>
+    </AuthShell>
   );
 }

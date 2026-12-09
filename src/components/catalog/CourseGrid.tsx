@@ -8,8 +8,9 @@ export interface CourseGridProps {
 export function CourseGrid({ courses }: CourseGridProps) {
   if (courses.length === 0) {
     return (
-      <div role="status" className="rounded-lg border border-dashed border-gray-300 p-10 text-center">
-        <p className="text-lg font-semibold text-gray-900">No se encontraron cursos</p>
+      <div role="status" className="rounded-2xl border-2 border-dashed border-brand-100 bg-white p-12 text-center">
+        <p aria-hidden="true" className="text-4xl">🔍</p>
+        <p className="mt-2 text-lg font-semibold text-gray-900">No se encontraron cursos</p>
         <p className="mt-1 text-gray-700">Prueba con otra búsqueda o limpia los filtros.</p>
       </div>
     );

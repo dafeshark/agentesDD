@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import { Suspense } from "react";
 import { CourseGrid, FilterPanel, Pagination, SearchBar } from "@/components/catalog";
 import type { QueryValue } from "@/components/catalog";
-import { UserMenu } from "@/components/auth/UserMenu";
 import { catalogQuerySchema } from "@/lib/validators/catalog";
 import { getCatalog, getCategories } from "./data";
 
@@ -34,18 +33,20 @@ export default async function CoursesPage({ searchParams }: { searchParams: Prom
 
   return (
     <>
-    <Suspense fallback={null}>
-      <UserMenu />
-    </Suspense>
-    <main className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
-      <h1 className="text-3xl font-bold text-gray-900">Catálogo de cursos</h1>
-      <div className="mt-6">
-        <Suspense fallback={null}>
-          <SearchBar initialValue={query.q ?? ""} />
-        </Suspense>
+    <section className="bg-gradient-to-br from-brand-700 via-brand-600 to-accent-500 text-white">
+      <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
+        <h1 className="text-3xl font-extrabold tracking-tight sm:text-4xl">Catálogo de cursos</h1>
+        <p className="mt-2 max-w-2xl text-white/90">Encuentra tu próximo curso: busca por tema y filtra por categoría, nivel, idioma o precio.</p>
+        <div className="mt-6 max-w-2xl">
+          <Suspense fallback={null}>
+            <SearchBar initialValue={query.q ?? ""} />
+          </Suspense>
+        </div>
       </div>
+    </section>
+    <main className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
       <div className="mt-8 grid gap-8 lg:grid-cols-[16rem_1fr]">
-        <aside aria-label="Filtros del catálogo">
+        <aside aria-label="Filtros del catálogo" className="h-fit rounded-2xl border border-brand-100 bg-white p-5 shadow-sm lg:sticky lg:top-20">
           <Suspense fallback={null}>
             <FilterPanel categories={categories} />
           </Suspense>

@@ -23,12 +23,12 @@ export function RegisterForm() {
       <Field id="confirmPassword" name="confirmPassword" label="Confirmar contraseña" type="password"
         autoComplete="new-password" errors={fe?.confirmPassword} />
       <button type="submit" disabled={pending}
-        className="w-full rounded-md bg-blue-700 px-4 py-2 font-medium text-white hover:bg-blue-800 focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-blue-700 disabled:opacity-60">
+        className="w-full rounded-md bg-gradient-to-r from-brand-600 to-accent-500 px-4 py-2.5 font-semibold text-white shadow-md hover:opacity-95 focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-brand-600 disabled:opacity-60">
         {pending ? "Creando cuenta…" : "Crear cuenta"}
       </button>
       <p className="text-center text-sm text-gray-700">
         ¿Ya tienes cuenta?{" "}
-        <Link href="/login" className="text-blue-700 underline">Inicia sesión</Link>
+        <Link href="/login" className="font-medium text-brand-700 underline">Inicia sesión</Link>
       </p>
     </form>
   );

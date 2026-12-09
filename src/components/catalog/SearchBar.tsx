@@ -46,7 +46,7 @@ export function SearchBar({ initialValue = "", debounceMs = 400 }: SearchBarProp
         maxLength={100}
         onChange={(e) => setValue(e.target.value)}
         placeholder="Buscar cursos..."
-        className="w-full rounded-lg border border-gray-400 bg-white px-4 py-2.5 text-gray-900 placeholder:text-gray-600 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-600"
+        className="w-full rounded-full border-0 bg-white px-5 py-3 text-gray-900 shadow-lg placeholder:text-gray-600 focus:outline-none focus-visible:ring-4 focus-visible:ring-white/60"
       />
     </form>
   );

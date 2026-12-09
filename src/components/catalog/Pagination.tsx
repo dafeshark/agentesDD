@@ -41,7 +41,7 @@ export function Pagination({ page, pageSize, total, params, basePath = "/courses
                 href={href(item)}
                 aria-label={`Página ${item}`}
                 aria-current={item === page ? "page" : undefined}
-                className={`${linkClass} ${item === page ? "border-blue-700 bg-blue-700 text-white hover:bg-blue-700" : ""}`}
+                className={`${linkClass} ${item === page ? "border-brand-600 bg-brand-600 text-white hover:bg-brand-600" : ""}`}
               >
                 {item}
               </Link>
