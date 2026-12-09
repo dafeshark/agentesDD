@@ -1,0 +1,44 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model Category {
+  id      String   @id @default(cuid())
+  name    String
+  slug    String   @unique
+  courses Course[]
+}
+
+// level: beginner | intermediate | advanced
+// language: es | en | pt ...
+// priceCents: 0 = gratis
+model Course {
+  id              String   @id @default(cuid())
+  title           String
+  slug            String   @unique
+  description     String
+  imageUrl        String?
+  level           String
+  language        String
+  priceCents      Int      @default(0)
+  rating          Float    @default(0)
+  ratingCount     Int      @default(0)
+  enrollmentCount Int      @default(0)
+  instructorName  String
+  categoryId      String
+  category        Category @relation(fields: [categoryId], references: [id])
+  createdAt       DateTime @default(now())
+
+  @@index([categoryId])
+  @@index([level])
+  @@index([language])
+  @@index([priceCents])
+  @@index([rating])
+  @@index([enrollmentCount])
+  @@index([createdAt])
+}
